@@ -381,7 +381,7 @@ html.lenis-stopped {
 /* CADEIRA MAIOR SOBRE A PALAVRA */
 .hero__slot {
   position: relative;
-  width: .64em;
+  width: .50em;
   height: .96em;
   overflow: visible;
 }
@@ -395,7 +395,7 @@ html.lenis-stopped {
   z-index: 5;
   width: 1.2em;
   height: 1.2em;
-  left: 40%;
+  left: 50%;
   top: 50%;
   margin-left: -.6em;
   margin-top: -.6em;
