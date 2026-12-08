@@ -123,14 +123,17 @@ html.lenis-stopped{overflow:hidden}
  .nav__links.is-open{clip-path:inset(0);visibility:visible}.nav__cta{border:1px solid var(--steel);padding:.4rem 1.4rem;font-size:1.2rem;font-family:var(--sans)}
  .hero{padding-top:6rem}.hero__word{--hs:min(calc((100vw - 2*var(--pad))/3.05),50svh)}.hero__info{max-width:100%}
 .hero__portrait{
-  position:absolute;
-  z-index:2;
-  right:clamp(4rem, 10vw, 9rem);
-  bottom:2.5rem;
-  width:min(30vw, 430px);
+  position:absolute !important;
+  z-index:10;
+  right:100px !important;
+  bottom:40px !important;
+  width:450px !important;
+  max-width:none !important;
   aspect-ratio:4/5;
   box-shadow:0 0 0 1px rgba(213,217,223,.35);
-} .portfolio__head,.contact{display:block}.portfolio__head p{margin-top:1.2rem}.contact form{margin-top:2.5rem}
+}
+  
+  .portfolio__head,.contact{display:block}.portfolio__head p{margin-top:1.2rem}.contact form{margin-top:2.5rem}
  .gallery{display:flex;flex-direction:column;gap:3.5rem}.work{width:76%;margin:0!important}.work--b,.work--d,.work--f{margin-left:auto!important}.work--c{width:58%;margin-top:-18vw!important;margin-left:8%!important;box-shadow:0 0 0 .5rem var(--ink)}.work--g{width:100%}
  .about{display:block}.about__text{margin-top:3rem}.about__photo{width:82%}
  .social__grid{display:flex;flex-direction:column;gap:3rem}.profile--a{width:86%}.profile--b{width:72%;margin:0 0 0 auto}
