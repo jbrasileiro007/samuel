@@ -1,7 +1,6 @@
 
 import { useRef } from 'react'
 import { site } from '../config/site'
-import Photo from './Photo'
 import { useHeroIntro } from '../hooks/useHeroIntro'
 import { goTo } from '../lib/scrollTo'
 
@@ -12,11 +11,6 @@ export default function Hero() {
   useHeroIntro(ref)
 
   const { word, chairAt, highlight, tagline, chair } = site.hero
-
-  const heroPhoto = {
-    ...site.images.hero,
-    src: `${import.meta.env.BASE_URL}images/hero/68ffc6230a75e.png`
-  }
 
   return (
     <section className="hero" id="top" data-bg="#0B1422" ref={ref}>
@@ -96,17 +90,6 @@ export default function Hero() {
           </a>
         </div>
       </div>
-
-      <div className="hero__portrait">
-        <Photo
-          {...heroPhoto}
-          alt="Samuel, barbeiro da Clubs Barbearia"
-          mask={null}
-          parallax={false}
-          priority
-        />
-      </div>
     </section>
   )
 }
-
