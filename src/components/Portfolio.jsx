@@ -55,7 +55,6 @@ export default function Portfolio() {
       <header className="portfolio__head">
         <Split as="h2" text="Trabalhos" scroll />
         <p data-fade>
-          Fotografias reais de Samuel entram aqui. Clique em uma moldura para ampliar.
         </p>
       </header>
 
