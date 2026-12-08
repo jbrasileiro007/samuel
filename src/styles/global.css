@@ -464,12 +464,9 @@ html.lenis-stopped {
 }
 
 /* estado inicial da abertura */
-.motion .hero .hl__c {
-  transform: translateY(105%);
-}
-
-.motion .hero__chair {
-  transform: translateY(108%);
+.motion .hero:not(.is-ready) .hl__c,
+.motion .hero:not(.is-ready) .hero__chair {
+  visibility: hidden;
 }
 
 .motion .hero__portrait {
@@ -487,7 +484,7 @@ html.lenis-stopped {
 }
 
 .hero.is-ready .hero__slot .hl__c {
-  transform: translateY(110%);
+  transform: translateY(125%);
 }
 
 .hero.is-ready .hero__portrait {
@@ -984,12 +981,12 @@ html.lenis-stopped {
     width: 100%;
   }
 
-.hero__chair {
-  width: 1.4em;
-  height: 1.4em;
-  margin-left: -.7em;
-  margin-top: -.7em;
-}
+  .hero__chair {
+    width: 1.4em;
+    height: 1.4em;
+    margin-left: -.7em;
+    margin-top: -.7em;
+  }
 
   .hero__info {
     max-width: 100%;
