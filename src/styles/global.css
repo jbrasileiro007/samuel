@@ -393,12 +393,12 @@ html.lenis-stopped {
 .hero__chair {
   position: absolute;
   z-index: 5;
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.2em;
+  height: 1.2em;
   left: 50%;
   top: 50%;
-  margin-left: -.75em;
-  margin-top: -.75em;
+  margin-left: -.6em;
+  margin-top: -.6em;
 }
 
 .hero__chair img {
