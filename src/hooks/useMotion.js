@@ -1,58 +1,28 @@
-import { useLayoutEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-gsap.registerPlugin(ScrollTrigger)
 
-const FROM = { up: 'inset(100% 0 0 0)', down: 'inset(0 0 100% 0)', left: 'inset(0 100% 0 0)', right: 'inset(0 0 0 100%)', center: 'inset(50% 50% 50% 50%)' }
+import Cursor from './components/Cursor'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import Portfolio from './components/Portfolio'
+import About from './components/About'
+import Contact from './components/Contact'
+import Booking from './components/Booking'
+import Social from './components/Social'
+import Footer from './components/Footer'
 
-export function useMotion(ref) {
-  useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const root = document.documentElement
-    root.classList.add('motion')
-    const lenis = new Lenis({ lerp: 0.09 }); window.__lenis = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (t) => lenis.raf(t * 1000)
-    gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0)
-    const fine = window.matchMedia('(pointer: fine)').matches
-    const k = window.innerWidth < 760 ? 0.5 : 1
-
-    const ctx = gsap.context(() => {
-      // A abertura do Hero vive em useHeroIntro.js
-
-      gsap.utils.toArray('.split[data-scroll]').forEach((el) =>
-        gsap.from(el.querySelectorAll('.char'), { yPercent: 115, duration: 1.1, stagger: 0.025, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } }))
-
-      gsap.utils.toArray('[data-mask]').forEach((el) => {
-        const st = { trigger: el, start: 'top 86%' }
-        gsap.fromTo(el, { clipPath: FROM[el.dataset.mask] || FROM.up }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: st })
-        gsap.fromTo(el.querySelector('.photo__inner'), { scale: 1.35 }, { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: st })
-      })
-      gsap.utils.toArray('[data-parallax]').forEach((el) =>
-        gsap.fromTo(el, { yPercent: -8 * k }, { yPercent: 8 * k, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }))
-      gsap.utils.toArray('[data-speed]').forEach((el) =>
-        gsap.to(el, { y: -parseFloat(el.dataset.speed) * 120 * k, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }))
-      gsap.to('.band__txt', { xPercent: -38, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } })
-      gsap.utils.toArray('[data-line]').forEach((el) =>
-        gsap.from(el, { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }))
-      gsap.utils.toArray('[data-fade]').forEach((el) =>
-        gsap.from(el, { opacity: 0, y: 24, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }))
-      gsap.utils.toArray('[data-bg]').forEach((el) =>
-        ScrollTrigger.create({ trigger: el, start: 'top 55%', end: 'bottom 55%',
-          onToggle: (s) => s.isActive && gsap.to(document.body, { backgroundColor: el.dataset.bg, duration: 0.9 }) }))
-      if (fine) gsap.utils.toArray('.magnetic').forEach((el) => {
-        const xt = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), yt = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' })
-        el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(); xt((e.clientX - r.left - r.width / 2) * 0.25); yt((e.clientY - r.top - r.height / 2) * 0.35) })
-        el.addEventListener('mouseleave', () => { xt(0); yt(0) })
-      })
-    }, ref)
-
-    const refresh = () => ScrollTrigger.refresh()
-    window.addEventListener('load', refresh)
-    return () => {
-      window.removeEventListener('load', refresh); ctx.revert(); gsap.ticker.remove(tick)
-      lenis.destroy(); window.__lenis = null; root.classList.remove('motion')
-    }
-  }, [])
+export default function App() {
+  return (
+    <div>
+      <Cursor />
+      <Nav />
+      <main>
+        <Hero />
+        <Portfolio />
+        <About />
+        <Contact />
+        <Booking />
+        <Social />
+      </main>
+      <Footer />
+    </div>
+  )
 }
