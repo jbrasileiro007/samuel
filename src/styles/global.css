@@ -88,20 +88,22 @@ html.lenis-stopped{overflow:hidden}
   overflow: visible;
 }
 
-.hero__portrait::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border: 1px dotted rgba(228, 232, 237, 0.95);
-  pointer-events: none;
-  z-index: 5;
+.hero__portrait {
+  position: absolute !important;
+  z-index: 9999 !important;
+  right: var(--pad);
+  bottom: 2.5rem;
+  width: clamp(140px, 16vw, 230px);
+  aspect-ratio: 4 / 5;
+  border: 3px solid red !important;
+  overflow: visible !important;
 }
 
 .hero__portrait .photo {
   width: 100%;
   height: 100%;
-  overflow: hidden;
 }
+
 
 /* estado inicial da abertura (só com JS e sem prefers-reduced-motion) */
 .motion .hero .hl__c{transform:translateY(105%)}.motion .hero__chair{transform:translateY(108%)}
