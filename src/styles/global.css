@@ -57,7 +57,10 @@ html.lenis-stopped{overflow:hidden}
 .hero__chair{position:absolute;inset:0;will-change:transform}.hero__chair img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
 .hero .placeholder{font:400 1rem var(--sans);outline-offset:-8px}
 .hero__info{position:relative;z-index:2;max-width:44vw;display:grid;gap:1rem;justify-items:start}
-.hero__name{font:400 clamp(2.2rem,4.2vw,4.4rem)/1 var(--serif);color:var(--silver)}
+.hero__name{
+  font:400 clamp(3rem,6vw,6rem)/1 var(--serif);
+  color:var(--silver)
+}
 .hero__tagline{font:italic 400 clamp(1.3rem,2vw,1.9rem)/1.2 var(--serif)}
 .hero__where{font-size:.85rem;color:var(--gray)}.hero__cta{display:flex;gap:1rem;flex-wrap:wrap}
 .hero__portrait{position:absolute;z-index:2;right:var(--pad);bottom:2.5rem;width:min(22vw,320px);aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(213,217,223,.35)}
