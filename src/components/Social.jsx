@@ -20,23 +20,30 @@ const Ig = () => (
 
 function Profile({ p, img, cls }) {
   return (
-    <a
-      className={`profile ${cls}`}
-      href={p.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cursor="Instagram"
-    >
-      <div className="profile__image">
+    <div className={`profile ${cls}`}>
+      <a
+        className="profile__image"
+        href={img.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ampliar imagem: ${p.label}`}
+        data-cursor="Ampliar"
+      >
         <img src={img.src} alt={p.label} />
-      </div>
+      </a>
 
-      <span className="profile__label">
+      <a
+        className="profile__label"
+        href={p.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cursor="Instagram"
+      >
         <Ig />
         <b>{p.label}</b>
         <small>{p.handle}</small>
-      </span>
-    </a>
+      </a>
+    </div>
   )
 }
 
