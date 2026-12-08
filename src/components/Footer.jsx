@@ -10,15 +10,8 @@ export default function Footer() {
         <a href={site.booking.url} target="_blank" rel="noopener noreferrer">AppBarber</a>
       </div>
       <small>© {new Date().getFullYear()} {site.fullName}. Todos os direitos reservados.</small>
-      <p>
-  Desenvolvido por{' '}
-  <a
-    href="https://github.com/jbrasileiro007"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Júlia Brasileiro
-  </a>
+<p className="footer__credit">
+  Desenvolvido por <a href="https://github.com/jbrasileiro007" target="_blank" rel="noopener noreferrer">Júlia Brasileiro</a>
 </p>
     </footer>
   )
