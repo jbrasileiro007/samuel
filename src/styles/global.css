@@ -857,6 +857,11 @@ html.lenis-stopped {
   margin-top: 3rem;
 }
 
+.footer__credit {
+  white-space: nowrap;
+  text-align: center;
+}
+
 /* lightbox */
 .lb {
   position: fixed;
