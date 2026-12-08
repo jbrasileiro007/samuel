@@ -108,8 +108,9 @@ html.lenis-stopped{overflow:hidden}
 
 .social__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
+  grid-template-columns: repeat(2, 453.13px);
+  justify-content: center;
+  gap: 2rem;
   margin-top: 8vh;
   align-items: start;
 }
@@ -125,14 +126,6 @@ html.lenis-stopped{overflow:hidden}
   border: 1px solid var(--steel);
   background: var(--navy);
   transition: background .4s, border-color .4s;
-}
-
-.profile--a {
-  justify-self: start;
-}
-
-.profile--b {
-  justify-self: end;
 }
 
 .profile:hover {
