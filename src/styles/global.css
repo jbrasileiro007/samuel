@@ -188,6 +188,23 @@ html.lenis-stopped{overflow:hidden}
     left: 1.5rem;
     right: 1.5rem;
   }
+  .profile__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.profile__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile--b .profile__image img {
+  object-fit: contain;
+}
 }
 
 
