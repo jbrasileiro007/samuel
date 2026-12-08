@@ -76,29 +76,31 @@ html.lenis-stopped{overflow:hidden}
 .hero__where{font-size:.85rem;color:var(--gray)}.hero__cta{display:flex;gap:1rem;flex-wrap:wrap}
 
 /* FOTO DO SAMUEL COM MOLDURA PONTILHADA */
-.hero__portrait{
-  position:absolute;
-  z-index:2;
-  right:var(--pad);
-  bottom:2.5rem;
-  width:clamp(140px,16vw,230px);
-  aspect-ratio:4/5;
-  isolation:isolate;
+/* FOTO DO SAMUEL COM MOLDURA PONTILHADA */
+.hero__portrait {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  bottom: 2.5rem;
+  width: clamp(140px, 16vw, 230px);
+  aspect-ratio: 4 / 5;
+  outline: none;
+  overflow: visible;
 }
 
-.hero__portrait::after{
-  content:"";
-  position:absolute;
-  inset:-10px;
-  border:1px dashed #8996A6;
-  z-index:10;
-  pointer-events:none;
+.hero__portrait::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px dotted rgba(228, 232, 237, 0.95);
+  pointer-events: none;
+  z-index: 5;
 }
 
-.hero__portrait .photo{
-  height:100%;
-  position:relative;
-  z-index:1;
+.hero__portrait .photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 /* estado inicial da abertura (só com JS e sem prefers-reduced-motion) */
@@ -243,16 +245,15 @@ html.lenis-stopped{overflow:hidden}
    width:100%;
  }
  .hero__info{max-width:100%}
-.hero__portrait{
-  position:relative;
-  right:auto;
-  bottom:auto;
-  align-self:flex-end;
-  width:clamp(140px,32vw,190px);
-  aspect-ratio:4/5;
-  margin:10px;
-
- }
+.hero__portrait {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  align-self: flex-end;
+  width: clamp(140px, 32vw, 190px);
+  aspect-ratio: 4 / 5;
+  margin: 12px;
+}
  .hero__light{left:5%;top:12%}
  .portfolio__head,.contact{display:block}.portfolio__head p{margin-top:1.2rem}.contact form{margin-top:2.5rem}
  .gallery{display:flex;flex-direction:column;gap:3.5rem}.work{width:76%;margin:0!important}.work--b,.work--d,.work--f{margin-left:auto!important}.work--c{width:58%;margin-top:-18vw!important;margin-left:8%!important;box-shadow:0 0 0 .5rem var(--ink)}.work--g{width:100%}
