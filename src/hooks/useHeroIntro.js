@@ -89,13 +89,25 @@ export function useHeroIntro(ref) {
           0
         )
 
+        // Letras comuns
         tl.fromTo(
-          '.hero .hl__c',
+          '.hero .hl__c:not(.hero__slot .hl__c)',
           { yPercent: 105 },
           {
             yPercent: 0,
             duration: 0.5 * s,
             stagger: 0.06 * s
+          },
+          0.05
+        )
+
+        // Letra dentro do espaço da cadeira
+        tl.fromTo(
+          '.hero__slot .hl__c',
+          { yPercent: 105 },
+          {
+            yPercent: 0,
+            duration: 0.5 * s
           },
           0.05
         )
