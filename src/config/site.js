@@ -17,11 +17,10 @@ export const site = {
     about: { slot: 'portraits/samuel-retrato.webp', src: `${import.meta.env.BASE_URL}images/portraits/samuel-retrato.webp` },
 
     // Instagram do Samuel
-    socialPersonal: {
-      slot: '68ffc6230a75e.png',
-      src: `${import.meta.env.BASE_URL}images/68ffc6230a75e.png`
-    },
-
+socialPersonal: {
+  slot: 'portraits/samuel-retrato.webp',
+  src: `${import.meta.env.BASE_URL}images/portraits/samuel-retrato.webp`
+},
     // Instagram da Clubs Barbearia
     shopLogo: {
       slot: 'branding/clubs-logo.jpeg',
