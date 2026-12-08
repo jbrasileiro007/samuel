@@ -83,10 +83,23 @@ html.lenis-stopped{overflow:hidden}
   bottom:2.5rem;
   width:clamp(140px,16vw,230px);
   aspect-ratio:4/5;
-  outline:1px dashed rgba(228,232,237,.65);
-  outline-offset:9px;
+  isolation:isolate;
 }
-.hero__portrait .photo{height:100%}
+
+.hero__portrait::after{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border:1px dashed #8996A6;
+  z-index:10;
+  pointer-events:none;
+}
+
+.hero__portrait .photo{
+  height:100%;
+  position:relative;
+  z-index:1;
+}
 
 /* estado inicial da abertura (só com JS e sem prefers-reduced-motion) */
 .motion .hero .hl__c{transform:translateY(105%)}.motion .hero__chair{transform:translateY(108%)}
@@ -230,13 +243,15 @@ html.lenis-stopped{overflow:hidden}
    width:100%;
  }
  .hero__info{max-width:100%}
- .hero__portrait{
-   position:relative;
-   right:auto;
-   bottom:auto;
-   align-self:flex-end;
-   width:clamp(140px,32vw,190px);
-   aspect-ratio:4/5;
+.hero__portrait{
+  position:relative;
+  right:auto;
+  bottom:auto;
+  align-self:flex-end;
+  width:clamp(140px,32vw,190px);
+  aspect-ratio:4/5;
+  margin:10px;
+
  }
  .hero__light{left:5%;top:12%}
  .portfolio__head,.contact{display:block}.portfolio__head p{margin-top:1.2rem}.contact form{margin-top:2.5rem}
