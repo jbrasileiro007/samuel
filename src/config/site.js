@@ -37,6 +37,15 @@ socialPersonal: {
   ],
   // Hero: tagline vazia por padrão (sem texto provisório).
   // chairAt = posição da cadeira (4ª letra = 2º B); highlight = letra em destaque.
-  hero: { word: 'BARBER', chairAt: 3, highlight: 2, tagline: '', chair: { slot: 'hero/cadeira-barbeiro.png', src: null } },
+ hero: {
+  word: 'BARBER',
+  chairAt: 3,
+  highlight: 2,
+  tagline: '',
+  chair: {
+    slot: 'hero/cadeira-barber.webp',
+    src: `${import.meta.env.BASE_URL}images/hero/cadeira-barber.webp`
+  }
+},
   about: { text: null }, // PENDENTE: apresentação escrita pelo Samuel
 }
