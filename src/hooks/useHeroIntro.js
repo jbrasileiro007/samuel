@@ -36,10 +36,10 @@ export function useHeroIntro(ref) {
         clearProps: 'transform,visibility,opacity'
       })
 
-      gsap.set(root.querySelector(SLOT_LETTER), {
-        yPercent: 125,
-        autoAlpha: 1
-      })
+gsap.set(root.querySelector(SLOT_LETTER), {
+  yPercent: 125,
+  autoAlpha: 0
+})
 
       gsap.set(root.querySelector('.hero__chair'), {
         yPercent: 0,
