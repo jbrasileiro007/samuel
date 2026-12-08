@@ -21,7 +21,7 @@ export function useHeroIntro(ref) {
       ctx = gsap.context(() => {
         tl = gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: finish })
         tl.fromTo('.hero__light', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 1.5 * s, ease: 'power2.out' }, 0)
-          .fromTo('.hero .hl__c', { yPercent: 105 }, { yPercent: 0, duration: 0.5 * s, stagger: 0.06 * s }, 0.05)
+.fromTo('.hl__c', { yPercent: 105 }, { yPercent: 0, duration: 0.5 * s, stagger: 0.06 * s }, 0.05)
           .to('.hero__slot .hl__c', { yPercent: 110, duration: 0.35 * s, ease: 'power3.in' }, 0.85 * s)
           .fromTo('.hero__chair', { yPercent: 108 }, { yPercent: 0, duration: 0.7 * s }, 0.95 * s)
           .fromTo('.hero__portrait', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.9 * s, ease: 'expo.inOut' }, 1.05 * s)
