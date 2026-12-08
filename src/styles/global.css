@@ -990,17 +990,27 @@ html.lenis-stopped {
 
   .hero__info {
     max-width: 100%;
+    width: 100%;
   }
 
-  /* foto fica no fluxo normal, abaixo do texto */
+  /* Nome ao lado da foto */
+  .hero__name {
+    max-width: calc(100% - clamp(110px, 30vw, 155px) - 1rem);
+    min-height: clamp(110px, 30vw, 155px);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Foto ao lado do nome */
   .hero__portrait {
-    position: relative;
-    right: auto;
+    position: absolute;
+    right: var(--pad);
+    top: 50%;
     bottom: auto;
-    align-self: flex-end;
-    width: clamp(140px, 32vw, 190px);
+    transform: translateY(-50%);
+    width: clamp(110px, 30vw, 155px);
     aspect-ratio: 4 / 5;
-    margin: 12px;
+    margin: 0;
   }
 
   .hero__light {
