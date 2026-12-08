@@ -24,8 +24,8 @@ export const site = {
 
     // Instagram da Clubs Barbearia
     shopLogo: {
-      slot: 'LOGO.jpeg',
-      src: `${import.meta.env.BASE_URL}images/LOGO.jpeg`
+      slot: 'branding/clubs-logo.jpeg',
+      src: `${import.meta.env.BASE_URL}images/branding/clubs-logo.jpeg`
     },
   },
   works: [
