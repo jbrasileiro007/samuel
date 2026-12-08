@@ -11,7 +11,7 @@ export default function About() {
         <p className="about__role" data-fade>{site.role} na {site.shop}, em {site.city}.</p>
         {site.about.text
           ? <p data-fade>{site.about.text}</p>
-          : <p className="pending" data-fade><b>CONTEÚDO PENDENTE</b>Apresentação pessoal escrita pelo Samuel entra aqui. Nenhuma biografia foi inventada.</p>}
+          : <p className="pending" data-fade><b>Olá</b>Desde cedo, tive contato com o universo da beleza por influência da minha mãe, que é cabeleireira. Há 2 anos, decidi seguir meu próprio caminho na área como barbeiro, desenvolvendo minhas habilidades e aperfeiçoando cada vez mais meu trabalho. Hoje, busco oferecer um atendimento de qualidade, com atenção aos detalhes e dedicação a cada cliente.</p>}
       </div>
     </section>
   )
