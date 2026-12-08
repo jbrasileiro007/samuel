@@ -1,3 +1,4 @@
+
 :root{--ink:#080D15;--navy:#101D30;--steel:#1D3553;--gray:#8996A6;--silver:#E4E8ED;--white:#fff;
 --serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--pad:clamp(1.25rem,4vw,4rem);--gap:clamp(.75rem,2vw,2rem)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -98,133 +99,90 @@ html.lenis-stopped{overflow:hidden}
 .booking__btn:hover{background:var(--white)}
 
 /* instagram */
-
-/* instagram */
-
-/* instagram */
-.social {
-  padding: 14vh var(--pad);
+.social{padding:14vh var(--pad)}
+.social__grid{display:grid;grid-template-columns:repeat(2,453.13px);justify-content:center;gap:2rem;margin-top:8vh;align-items:start}
+.profile{display:flex;flex-direction:column;position:relative;width:100%;max-width:453.13px;min-width:0;padding:0;border:1px solid var(--steel);background:var(--navy);transition:background .4s,border-color .4s}
+.profile:hover{background:var(--steel);border-color:var(--silver)}
+.profile__image{width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--navy)}
+.profile__image img{display:block;width:100%;height:100%;object-fit:cover}
+.profile--b .profile__image img{object-fit:contain}
+.profile__label{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;align-items:center;width:100%;margin:0;padding:1.5rem 2rem 2.5rem}
+.profile__label b{font:400 1.7rem var(--serif);color:var(--white)}
+.profile__label small{grid-column:2;color:var(--gray)}
+.profile__label::after{content:"";position:absolute;left:2rem;right:2rem;bottom:1.5rem;height:1px;background:var(--silver);transform:scaleX(.15);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.profile:hover .profile__label::after{transform:scaleX(1)}
+@media (max-width:600px){
+  .social__grid{grid-template-columns:1fr;gap:2rem;margin-top:4rem}
+  .profile{width:100%;max-width:453.13px}
+  .profile--a,.profile--b{justify-self:center}
+  .profile__label{padding:1.2rem 1.5rem 2.2rem}
+  .profile__label::after{left:1.5rem;right:1.5rem}
 }
-
-.social__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 453.13px);
-  justify-content: center;
-  gap: 2rem;
-  margin-top: 8vh;
-  align-items: start;
-}
-
-.profile {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  width: 100%;
-  max-width: 453.13px;
-  min-width: 0;
-  padding: 0;
-  border: 1px solid var(--steel);
-  background: var(--navy);
-  transition: background .4s, border-color .4s;
-}
-
-.profile:hover {
-  background: var(--steel);
-  border-color: var(--silver);
-}
-
-.profile__image {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--navy);
-}
-
-.profile__image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.profile--b .profile__image img {
-  object-fit: contain;
-}
-
-.profile__label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .2rem .7rem;
-  align-items: center;
-  width: 100%;
-  margin: 0;
-  padding: 1.5rem 2rem 2.5rem;
-}
-
-.profile__label b {
-  font: 400 1.7rem var(--serif);
-  color: var(--white);
-}
-
-.profile__label small {
-  grid-column: 2;
-  color: var(--gray);
-}
-
-.profile__label::after {
-  content: "";
-  position: absolute;
-  left: 2rem;
-  right: 2rem;
-  bottom: 1.5rem;
-  height: 1px;
-  background: var(--silver);
-  transform: scaleX(.15);
-  transform-origin: left;
-  transition: transform .7s cubic-bezier(.16,1,.3,1);
-}
-
-.profile:hover .profile__label::after {
-  transform: scaleX(1);
-}
-
-@media (max-width: 600px) {
-  .social__grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-top: 4rem;
-  }
-
-  .profile {
-    width: 100%;
-    max-width: 453.13px;
-  }
-
-  .profile--a,
-  .profile--b {
-    justify-self: center;
-  }
-
-  .profile__label {
-    padding: 1.2rem 1.5rem 2.2rem;
-  }
-
-  .profile__label::after {
-    left: 1.5rem;
-    right: 1.5rem;
-  }
-}
-
-
 
 /* footer */
 .footer{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);padding:6rem var(--pad) 2.5rem;border-top:1px solid var(--steel);font-size:.85rem;color:var(--gray)}
 .footer>div:first-child{grid-column:1/6}.footer>div:nth-child(2){grid-column:8/13;display:grid;gap:.4rem}.footer a:hover{color:var(--white)}.footer b{color:var(--white);font-weight:500}.footer small{grid-column:1/-1;margin-top:3rem}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(8,13,21,.96);display:grid;place-items:center;align-content:center;gap:1rem;padding:4.5rem var(--pad) 1.5rem}
-.lb__img{width:min(78vw,calc((100svh - 11rem)*1.4));max-width:100%;display:grid;place-items:center}.lb__img .photo{max-height:calc(100svh - 11rem);width:auto;max-width:100%;margin:auto}
-.lb__close{position:absolute;top:1.2rem;right:var(--pad);font-size:.9rem}.lb__bar{width:min(78vw,1100px);display:flex;justify-content:space-between;font-size:.85rem;color:var(--gray)}.lb__bar button{margin-left:1.4rem;color:var(--silver)}
+.lb{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  width:100%;
+  height:100%;
+  min-height:100svh;
+  background:rgba(8,13,21,.97);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  padding:5rem var(--pad) 2rem;
+}
+.lb__img{
+  width:100%;
+  height:calc(100svh - 12rem);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lb__img .photo{
+  width:auto;
+  height:100%;
+  max-width:100%;
+  aspect-ratio:auto!important;
+  overflow:hidden;
+}
+.lb__img .photo__inner{
+  position:absolute;
+  inset:0;
+}
+.lb__img img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.lb__close{
+  position:absolute;
+  top:1.2rem;
+  right:var(--pad);
+  z-index:2;
+  font-size:.9rem;
+  color:var(--white);
+}
+.lb__bar{
+  width:min(100%,1100px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  font-size:.85rem;
+  color:var(--gray);
+}
+.lb__bar button{
+  margin-left:1.4rem;
+  color:var(--silver);
+}
 
 /* animações só quando o JS ativa (respeita prefers-reduced-motion) */
 
@@ -239,4 +197,11 @@ html.lenis-stopped{overflow:hidden}
  .about{display:block}.about__text{margin-top:3rem}.about__photo{width:82%}
  .social__grid{display:flex;flex-direction:column;gap:3rem}.profile--a{width:86%}.profile--b{width:72%;margin:0 0 0 auto}
  .footer{display:block}.footer>div:nth-child(2){margin-top:2rem}
+}
+
+@media (max-width:600px){
+  .lb{padding:5rem 1rem 2rem}
+  .lb__img{height:calc(100svh - 13rem)}
+  .lb__bar{flex-direction:column;align-items:flex-start}
+  .lb__bar button{margin:1rem 1rem 0 0}
 }
