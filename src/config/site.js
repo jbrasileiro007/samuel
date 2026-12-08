@@ -4,7 +4,7 @@ export const site = {
   name: 'Samuel', fullName: 'Samuel da Rocha Alves', role: 'Barbeiro', shop: 'Clubs Barbearia',
   city: 'Itapevi — SP', slogan: 'Precisão em cada detalhe.',
   // WhatsApp: só dígitos, com país e DDD. Ex.: '5511999999999'. PENDENTE.
-  whatsapp: '',
+  whatsapp: '5511976430092',
   // PENDENTE: confirmar com o cliente se este link é o da Clubs Barbearia.
   booking: { url: 'https://sites.appbarber.com.br/links/melobarbershop-f6kd', label: 'AGENDAR HORÁRIO' },
   instagram: {
