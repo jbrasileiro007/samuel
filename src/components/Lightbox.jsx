@@ -1,12 +1,10 @@
 
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import Photo from './Photo'
 
 export default function Lightbox({ works = [], index = 0, onClose, onNav }) {
   const box = useRef(null)
 
-  // Protege o acesso ao trabalho selecionado
   const w = Array.isArray(works) ? works[index] : null
 
   useEffect(() => {
@@ -21,7 +19,6 @@ export default function Lightbox({ works = [], index = 0, onClose, onNav }) {
     }
 
     window.addEventListener('keydown', onKey)
-
     box.current.querySelector('.lb__close')?.focus()
 
     return () => {
@@ -35,17 +32,18 @@ export default function Lightbox({ works = [], index = 0, onClose, onNav }) {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const image = box.current.querySelector('.lb__img')
+    const content = box.current.querySelector('.lb__img')
 
-    if (!image) return
+    if (!content) return
 
     gsap.fromTo(
-      image,
-      { clipPath: 'inset(50% 0 50% 0)' },
+      content,
+      { opacity: 0, scale: 0.96 },
       {
-        clipPath: 'inset(0% 0 0% 0)',
-        duration: 0.9,
-        ease: 'expo.out'
+        opacity: 1,
+        scale: 1,
+        duration: 0.5,
+        ease: 'power2.out'
       }
     )
   }, [index, w])
@@ -61,32 +59,34 @@ export default function Lightbox({ works = [], index = 0, onClose, onNav }) {
       ref={box}
     >
       <button
+        type="button"
         className="lb__close"
         onClick={onClose}
+        aria-label="Fechar imagem"
       >
-        Fechar
+        Fechar ✕
       </button>
 
       <div className="lb__img">
-        <Photo
-          slot={w.slot}
-          src={w.src}
-          ratio={w.ratio}
-          mask={null}
-          parallax={false}
-          alt={w.caption || ''}
-        />
+        {w.src ? (
+          <img
+            src={w.src}
+            alt={w.caption || 'Trabalho de Samuel'}
+          />
+        ) : (
+          <p>Imagem não configurada: {w.slot}</p>
+        )}
       </div>
 
       <div className="lb__bar">
         <span>{w.caption}</span>
 
         <span>
-          <button onClick={() => onNav(-1)}>
+          <button type="button" onClick={() => onNav(-1)}>
             Anterior
           </button>
 
-          <button onClick={() => onNav(1)}>
+          <button type="button" onClick={() => onNav(1)}>
             Próxima
           </button>
         </span>
