@@ -36,10 +36,10 @@ export function useHeroIntro(ref) {
         clearProps: 'transform,visibility,opacity'
       })
 
-gsap.set(root.querySelector(SLOT_LETTER), {
-  yPercent: 125,
-  autoAlpha: 0
-})
+      gsap.set(root.querySelector(SLOT_LETTER), {
+        yPercent: 125,
+        autoAlpha: 0
+      })
 
       gsap.set(root.querySelector('.hero__chair'), {
         yPercent: 0,
@@ -120,11 +120,16 @@ gsap.set(root.querySelector(SLOT_LETTER), {
           0.05
         )
 
-        // Esconde a letra para a entrada da cadeira
+        // Faz o B desaparecer mais cedo
         tl.to(
           SLOT_LETTER,
-          { yPercent: 125, duration: 0.35 * s, ease: 'power3.in' },
-          0.85 * s
+          {
+            yPercent: 125,
+            autoAlpha: 0,
+            duration: 0.2 * s,
+            ease: 'power3.in'
+          },
+          0.65 * s
         )
 
         // Entrada da cadeira
