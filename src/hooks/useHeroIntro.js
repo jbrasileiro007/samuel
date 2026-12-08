@@ -24,21 +24,27 @@ export function useHeroIntro(ref) {
 
     lenis?.stop()
 
+    const LETTERS = '.hero__word > .hl .hl__c'
+    const SLOT_LETTER = '.hero__slot .hl__c'
+
     const finish = () => {
       if (!alive) return
 
-      gsap.set(root.querySelectorAll('.hl__c'), {
+      gsap.set(root.querySelectorAll(LETTERS), {
         yPercent: 0,
-        clearProps: 'transform'
+        autoAlpha: 1,
+        clearProps: 'transform,visibility,opacity'
       })
 
-      gsap.set(root.querySelector('.hero__slot .hl__c'), {
-        yPercent: 110
+      gsap.set(root.querySelector(SLOT_LETTER), {
+        yPercent: 125,
+        autoAlpha: 1
       })
 
       gsap.set(root.querySelector('.hero__chair'), {
         yPercent: 0,
-        clearProps: 'transform'
+        autoAlpha: 1,
+        clearProps: 'transform,visibility,opacity'
       })
 
       gsap.set(root.querySelectorAll('.hero__fade'), {
@@ -91,10 +97,11 @@ export function useHeroIntro(ref) {
 
         // Letras comuns
         tl.fromTo(
-          '.hero .hl__c:not(.hero__slot .hl__c)',
-          { yPercent: 105 },
+          LETTERS,
+          { yPercent: 125, autoAlpha: 1 },
           {
             yPercent: 0,
+            autoAlpha: 1,
             duration: 0.5 * s,
             stagger: 0.06 * s
           },
@@ -103,28 +110,32 @@ export function useHeroIntro(ref) {
 
         // Letra dentro do espaço da cadeira
         tl.fromTo(
-          '.hero__slot .hl__c',
-          { yPercent: 105 },
+          SLOT_LETTER,
+          { yPercent: 125, autoAlpha: 1 },
           {
             yPercent: 0,
+            autoAlpha: 1,
             duration: 0.5 * s
           },
           0.05
         )
 
+        // Esconde a letra para a entrada da cadeira
         tl.to(
-          '.hero__slot .hl__c',
-          { yPercent: 110, duration: 0.35 * s, ease: 'power3.in' },
+          SLOT_LETTER,
+          { yPercent: 125, duration: 0.35 * s, ease: 'power3.in' },
           0.85 * s
         )
 
+        // Entrada da cadeira
         tl.fromTo(
           '.hero__chair',
-          { yPercent: 108 },
-          { yPercent: 0, duration: 0.7 * s },
+          { yPercent: 108, autoAlpha: 1 },
+          { yPercent: 0, autoAlpha: 1, duration: 0.7 * s },
           0.95 * s
         )
 
+        // Entrada da foto
         tl.fromTo(
           '.hero__portrait',
           { clipPath: 'inset(100% 0 0 0)' },
@@ -139,6 +150,7 @@ export function useHeroIntro(ref) {
           '<'
         )
 
+        // Informações do Samuel
         tl.fromTo(
           '.hero__fade',
           { opacity: 0, y: 14 },
