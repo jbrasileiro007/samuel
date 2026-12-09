@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -23,10 +25,26 @@ jobs:
       - name: Generate lockfile
         run: npm install --package-lock-only --include=optional
 
-      - name: Save package-lock.json
+      - name: Verify lockfile
+        run: |
+          if [ ! -s package-lock.json ]; then
+            echo "ERRO: package-lock.json não foi gerado."
+            exit 1
+          fi
+          echo "package-lock.json gerado com sucesso."
+          ls -lh package-lock.json
+
+      - name: Commit and push lockfile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          git commit -m "Add package lockfile" || exit 0
-          git push
+
+          git add -f package-lock.json
+
+          if git diff --cached --quiet; then
+            echo "ERRO: nenhuma alteração para salvar."
+            exit 1
+          fi
+
+          git commit -m "Add package lockfile"
+          git push origin HEAD:main
